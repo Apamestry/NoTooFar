@@ -2,28 +2,76 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:background="#FFFFFF"
+    android:background="#ECE5DD"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Toolbar / Header -->
+    <!-- Modern Header with gradient -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/chatToolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#0078FF"
+        android:layout_height="60dp"
+        android:background="@drawable/header_gradient"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        android:padding="12dp"
-        app:title="Bluetooth Chat"
-        app:titleTextColor="#FFFFFF" />
+        android:paddingStart="8dp"
+        android:paddingEnd="16dp"
+        android:elevation="4dp">
 
-    <!-- Chat messages area -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Profile Picture Placeholder -->
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@android:drawable/stat_sys_data_bluetooth"
+                android:background="@drawable/circle_avatar"
+                android:padding="8dp"
+                android:tint="#128C7E"
+                android:layout_marginEnd="12dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bluetooth Chat"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Connected"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- More options icon -->
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@android:drawable/ic_menu_more"
+                android:tint="#FFFFFF" />
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+    <!-- Chat messages area with WhatsApp background -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/chatRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:padding="8dp"
+        android:clipToPadding="false"
         android:scrollbars="vertical" />
 
     <!-- Message input area -->
@@ -32,17 +80,31 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="8dp"
-        android:background="#F5F5F5"
+        android:background="#F0F0F0"
+        android:gravity="center_vertical"
         android:elevation="4dp">
+
+        <!-- Attachment icon (optional) -->
+        <ImageButton
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_add"
+            android:tint="#5F6368"
+            android:layout_marginEnd="4dp"
+            android:visibility="gone" />
 
         <EditText
             android:id="@+id/messageInput"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:minHeight="44dp"
+            android:maxHeight="100dp"
             android:hint="Type a message"
             android:textColor="#000000"
-            android:textColorHint="#888888"
+            android:textColorHint="#999999"
+            android:textSize="15sp"
             android:padding="12dp"
             android:background="@drawable/bg_message_input"
             android:layout_marginEnd="8dp" />
@@ -51,10 +113,10 @@
             android:id="@+id/sendButton"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:backgroundTint="#0078FF"
             android:background="@drawable/bg_send_button"
             android:src="@android:drawable/ic_menu_send"
-            android:tint="#FFFFFF" />
+            android:tint="#FFFFFF"
+            android:elevation="2dp" />
     </LinearLayout>
 
 </LinearLayout>

@@ -1,5 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- WhatsApp-inspired color palette -->
+    <color name="whatsapp_green_dark">#075E54</color>
+    <color name="whatsapp_green">#128C7E</color>
+    <color name="whatsapp_green_light">#25D366</color>
+    <color name="whatsapp_teal">#34B7F1</color>
+
+    <!-- Message colors -->
+    <color name="message_sent">#DCF8C6</color>
+    <color name="message_received">#FFFFFF</color>
+    <color name="message_text">#000000</color>
+    <color name="message_time">#7A7A7A</color>
+
+    <!-- Background colors -->
+    <color name="chat_background">#ECE5DD</color>
+    <color name="input_background">#F0F0F0</color>
+
+    <!-- Standard colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="gray">#999999</color>
+    <color name="gray_dark">#666666</color>
 </resources>
